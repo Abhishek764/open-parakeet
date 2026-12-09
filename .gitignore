@@ -1,0 +1,6 @@
+/target
+/shots
+/patch.ps1
+# machine-specific build setup (GNU toolchain + local MinGW paths)
+/.cargo
+/rust-toolchain.toml
