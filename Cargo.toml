@@ -1,6 +1,6 @@
 [package]
 name = "open-parakeet"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Open Parakeet: an open-source floating AI interview copilot powered by the Claude Code and Codex CLIs you already have."
 license = "MIT"

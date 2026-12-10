@@ -4,9 +4,17 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-10
+
 ### Added
 - Contributor guide, code of conduct, security policy, issue and pull request templates.
 - CI builds the website on every pull request.
+
+### Changed
+- Dependencies updated: cpal 0.18, tungstenite 0.30, global-hotkey 0.11, windows-sys 0.101, pdf-extract 0.12; website on Vite 8, React plugin 6, three 0.187, Framer Motion 15; release workflow actions updated.
+
+### Fixed
+- Live listening builds against the new cpal and tungstenite APIs.
 
 ## [0.1.0] - 2026-12-10
 
@@ -24,5 +32,6 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Release builds for Windows x64 and ARM64.
 - Website at https://open-parakeet.vercel.app.
 
-[Unreleased]: https://github.com/Abhishek764/open-parakeet/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Abhishek764/open-parakeet/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Abhishek764/open-parakeet/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Abhishek764/open-parakeet/releases/tag/v0.1.0

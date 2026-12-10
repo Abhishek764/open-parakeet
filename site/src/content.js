@@ -1,6 +1,6 @@
 // Every fact on the page lives here, so the copy is checked in one place.
 export const REPO = 'https://github.com/Abhishek764/open-parakeet';
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 export const DOWNLOADS = {
   x64: `${REPO}/releases/latest/download/open-parakeet-windows-x64.zip`,
   arm64: `${REPO}/releases/latest/download/open-parakeet-windows-arm64.zip`,
