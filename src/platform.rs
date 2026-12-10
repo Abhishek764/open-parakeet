@@ -24,6 +24,34 @@ pub fn set_capture_hidden(_hwnd: Hwnd, _hidden: bool) -> bool {
     false
 }
 
+/// The release build is a GUI program, so it has no console of its own. For
+/// command-line use (`--help`, `--ask`), attach to the terminal that started
+/// it and turn on ANSI colour. Returns true when colour output will work.
+#[cfg(windows)]
+pub fn attach_console() -> bool {
+    use windows_sys::Win32::System::Console::{
+        AttachConsole, GetConsoleMode, GetStdHandle, SetConsoleMode, ATTACH_PARENT_PROCESS,
+        ENABLE_VIRTUAL_TERMINAL_PROCESSING, STD_OUTPUT_HANDLE,
+    };
+    // SAFETY: plain Win32 console calls; failure (e.g. a console is already
+    // attached in debug builds, or output is redirected) is harmless.
+    unsafe {
+        AttachConsole(ATTACH_PARENT_PROCESS);
+        let out = GetStdHandle(STD_OUTPUT_HANDLE);
+        let mut mode = 0;
+        if GetConsoleMode(out, &mut mode) == 0 {
+            return false;
+        }
+        SetConsoleMode(out, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING) != 0
+    }
+}
+
+#[cfg(not(windows))]
+pub fn attach_console() -> bool {
+    use std::io::IsTerminal;
+    std::io::stdout().is_terminal()
+}
+
 /// A captured screen: physical pixels, RGBA.
 pub struct Shot {
     pub w: u32,
