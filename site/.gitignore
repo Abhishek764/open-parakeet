@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-ssr/
+.taste-skill/
+.hallmark/*
+!.hallmark/log.json
+shots/
+
+.vercel
+.env*
