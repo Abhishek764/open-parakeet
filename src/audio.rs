@@ -128,12 +128,12 @@ fn run(key: &str, multilingual: bool, stop: &AtomicBool, tx: &Sender<Heard>) -> 
     let config = device
         .default_output_config()
         .map_err(|e| format!("Audio device error: {e}"))?;
-    let rate = config.sample_rate().0;
+    let rate = config.sample_rate();
     let channels = config.channels() as usize;
     let buf: Arc<Mutex<Vec<f32>>> = Arc::new(Mutex::new(Vec::new()));
 
     let err_tx = tx.clone();
-    let on_err = move |e: cpal::StreamError| {
+    let on_err = move |e: cpal::Error| {
         let _ = err_tx.send(Heard::Error(format!("System audio error: {e}")));
     };
     let stream_cfg: cpal::StreamConfig = config.clone().into();
@@ -141,7 +141,7 @@ fn run(key: &str, multilingual: bool, stop: &AtomicBool, tx: &Sender<Heard>) -> 
         cpal::SampleFormat::F32 => {
             let b = buf.clone();
             device.build_input_stream(
-                &stream_cfg,
+                stream_cfg.clone(),
                 move |data: &[f32], _| push_mono(&b, data.iter().copied(), channels),
                 on_err,
                 None,
@@ -150,7 +150,7 @@ fn run(key: &str, multilingual: bool, stop: &AtomicBool, tx: &Sender<Heard>) -> 
         cpal::SampleFormat::I16 => {
             let b = buf.clone();
             device.build_input_stream(
-                &stream_cfg,
+                stream_cfg.clone(),
                 move |data: &[i16], _| push_mono(&b, data.iter().map(|s| *s as f32 / 32768.0), channels),
                 on_err,
                 None,
@@ -181,7 +181,7 @@ fn run(key: &str, multilingual: bool, stop: &AtomicBool, tx: &Sender<Heard>) -> 
                 for s in pcm {
                     bytes.extend_from_slice(&((s.clamp(-1.0, 1.0) * 32767.0) as i16).to_le_bytes());
                 }
-                if ws.send(Message::Binary(bytes)).is_err() {
+                if ws.send(Message::Binary(bytes.into())).is_err() {
                     return Err("Speech service connection lost. Toggle the mic to retry.".into());
                 }
                 last_send = Instant::now();
