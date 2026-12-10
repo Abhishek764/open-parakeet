@@ -23,6 +23,19 @@ const SCREENSHOT_FRAMES: u32 = 120;
 
 fn main() -> eframe::Result<()> {
     let args: Vec<String> = std::env::args().collect();
+    let has = |names: &[&str]| args.iter().any(|a| names.contains(&a.as_str()));
+
+    if has(&["--help", "-h", "--version", "-V", "--ask"]) {
+        let colour = platform::attach_console();
+        if has(&["--version", "-V"]) {
+            println!("open-parakeet {}", env!("CARGO_PKG_VERSION"));
+            return Ok(());
+        }
+        if has(&["--help", "-h"]) {
+            print_help(colour);
+            return Ok(());
+        }
+    }
 
     // `--ask "question" [--engine codex] [--model m]`: answer in the terminal, no window.
     if let Some(q) = args.iter().position(|a| a == "--ask").and_then(|i| args.get(i + 1)) {
@@ -41,6 +54,9 @@ fn main() -> eframe::Result<()> {
         .with_inner_size(size)
         .with_min_inner_size([theme::COLLAPSED_SIZE, theme::COLLAPSED_SIZE])
         .with_transparent(true);
+    if let Some(icon) = theme::window_icon() {
+        viewport = viewport.with_icon(icon);
+    }
 
     let mut options = eframe::NativeOptions::default();
     if shot_path.is_some() {
@@ -68,6 +84,30 @@ fn main() -> eframe::Result<()> {
             Ok(Box::new(app::App::new(cc, shot)))
         }),
     )
+}
+
+fn print_help(colour: bool) {
+    let banner = if colour {
+        include_str!("../assets/brand/ascii/banner-ansi.txt")
+    } else {
+        include_str!("../assets/brand/ascii/banner-ascii.txt")
+    };
+    println!("\n{banner}");
+    println!(
+        "Open Parakeet {} - floating AI interview copilot (Claude Code / Codex)
+{}
+
+Usage:
+  open-parakeet                          start the app
+  open-parakeet --ask \"question\"         answer in the terminal (Claude Code)
+      [--engine codex] [--model <id>] [--image <file.png>]
+  open-parakeet --screenshot <file.png>  draw ~120 frames, save the window, exit
+  open-parakeet --version                print the version
+  open-parakeet --help                   show this help
+",
+        env!("CARGO_PKG_VERSION"),
+        env!("CARGO_PKG_REPOSITORY"),
+    );
 }
 
 fn ask_in_terminal(args: &[String], question: &str) {
