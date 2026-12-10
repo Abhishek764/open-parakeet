@@ -70,24 +70,37 @@ pub fn apply(ctx: &egui::Context) {
     });
 }
 
-/// A simple drawn parakeet mark (placeholder art, no logo copied).
+/// The Open Parakeet mark (assets/brand/logo.svg), drawn from an embedded PNG.
+/// `r` is half the size of the square it fills.
 pub fn draw_logo(painter: &egui::Painter, center: egui::Pos2, r: f32) {
-    painter.circle_filled(center, r, ACCENT_DARK);
-    painter.circle_filled(center + egui::vec2(-r * 0.12, -r * 0.1), r * 0.78, ACCENT);
-    // head + beak + eye
-    painter.circle_filled(center + egui::vec2(r * 0.18, -r * 0.28), r * 0.34, Color32::from_rgb(0xb8, 0xf5, 0x6a));
-    let beak = vec![
-        center + egui::vec2(r * 0.46, -r * 0.34),
-        center + egui::vec2(r * 0.74, -r * 0.18),
-        center + egui::vec2(r * 0.44, -r * 0.08),
-    ];
-    painter.add(egui::Shape::convex_polygon(beak, Color32::from_rgb(0xf2, 0x5c, 0x3c), egui::Stroke::NONE));
-    painter.circle_filled(center + egui::vec2(r * 0.24, -r * 0.34), r * 0.07, Color32::BLACK);
-    // tail
-    let tail = vec![
-        center + egui::vec2(-r * 0.3, r * 0.4),
-        center + egui::vec2(-r * 0.62, r * 0.9),
-        center + egui::vec2(-r * 0.05, r * 0.58),
-    ];
-    painter.add(egui::Shape::convex_polygon(tail, Color32::from_rgb(0x2b, 0x7c, 0xd6), egui::Stroke::NONE));
+    let ctx = painter.ctx();
+    let id = egui::Id::new("open-parakeet-logo");
+    let tex = ctx.data_mut(|d| d.get_temp::<egui::TextureHandle>(id)).unwrap_or_else(|| {
+        let tex = ctx.load_texture("logo", logo_image(), egui::TextureOptions {
+            mipmap_mode: Some(egui::TextureFilter::Linear),
+            ..egui::TextureOptions::LINEAR
+        });
+        ctx.data_mut(|d| d.insert_temp(id, tex.clone()));
+        tex
+    });
+    let rect = egui::Rect::from_center_size(center, egui::vec2(2.0 * r, 2.0 * r) * 1.15);
+    let uv = egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0));
+    painter.image(tex.id(), rect, uv, Color32::WHITE);
+}
+
+fn logo_image() -> egui::ColorImage {
+    match image::load_from_memory(include_bytes!("../assets/brand/logo-256.png")) {
+        Ok(img) => {
+            let img = img.to_rgba8();
+            let size = [img.width() as usize, img.height() as usize];
+            egui::ColorImage::from_rgba_unmultiplied(size, img.as_raw())
+        }
+        Err(_) => egui::ColorImage::new([1, 1], Color32::TRANSPARENT),
+    }
+}
+
+/// Window / taskbar icon (assets/brand/icon-256.png).
+pub fn window_icon() -> Option<egui::IconData> {
+    let img = image::load_from_memory(include_bytes!("../assets/brand/icon-256.png")).ok()?.to_rgba8();
+    Some(egui::IconData { width: img.width(), height: img.height(), rgba: img.into_raw() })
 }
