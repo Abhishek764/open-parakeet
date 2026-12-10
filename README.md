@@ -11,6 +11,13 @@
   <a href="https://github.com/Abhishek764/open-parakeet/releases/latest/download/open-parakeet-windows-arm64.zip">Download for Windows ARM64</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Abhishek764/open-parakeet/actions/workflows/ci.yml"><img src="https://github.com/Abhishek764/open-parakeet/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Abhishek764/open-parakeet/releases/latest"><img src="https://img.shields.io/github/v/release/Abhishek764/open-parakeet" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3dd68c" alt="MIT License"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-3dd68c" alt="PRs welcome"></a>
+</p>
+
 # Open Parakeet
 
 An open-source, floating AI interview copilot for Windows, written in Rust.
@@ -100,6 +107,14 @@ Your resume and job details stay in memory for the session and are only sent to 
 | `src/audio.rs` | system-audio listening + Deepgram |
 | `src/platform.rs` | Windows screen capture and capture hiding |
 | `src/resume.rs` | PDF / DOCX / TXT text extraction |
+
+## Contributing
+
+Contributions are welcome: bug reports, fixes, features, docs and the website.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), look for
+[good first issues](https://github.com/Abhishek764/open-parakeet/labels/good%20first%20issue),
+and please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 
 ## License
 
