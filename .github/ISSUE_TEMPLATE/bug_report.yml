@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in the app or the website does not work.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please remove any personal data (resume text, keys) before posting.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the setup screen
+        2. Press Shift + Alt + A
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Open Parakeet version
+      description: Run `open-parakeet --version`.
+      placeholder: open-parakeet 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: arch
+    attributes:
+      label: Build
+      options:
+        - Windows x64
+        - Windows ARM64
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: dropdown
+    id: engine
+    attributes:
+      label: AI engine
+      options:
+        - Claude Code
+        - Codex
+        - Both
+        - Not relevant
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or logs
+      description: Drag images in, or paste terminal output.
