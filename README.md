@@ -1,3 +1,16 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lockup-dark.svg">
+    <img src="assets/brand/lockup-light.svg" width="420" alt="Open Parakeet">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://open-parakeet.vercel.app"><b>Website</b></a> ·
+  <a href="https://github.com/Abhishek764/open-parakeet/releases/latest/download/open-parakeet-windows-x64.zip">Download for Windows x64</a> ·
+  <a href="https://github.com/Abhishek764/open-parakeet/releases/latest/download/open-parakeet-windows-arm64.zip">Download for Windows ARM64</a>
+</p>
+
 # Open Parakeet
 
 An open-source, floating AI interview copilot for Windows, written in Rust.
