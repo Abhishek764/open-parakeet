@@ -23,7 +23,7 @@ rfd = "0.15"
 global-hotkey = "0.11"
 zip = { version = "2", default-features = false, features = ["deflate"] }
 pdf-extract = "0.12"
-cpal = "0.15"
+cpal = "0.18"
 tungstenite = { version = "0.30", features = ["native-tls"] }
 keyring = { version = "3", features = ["windows-native", "apple-native", "sync-secret-service"] }
 
