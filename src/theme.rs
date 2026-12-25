@@ -23,7 +23,6 @@ pub const ACCENT_DARK: Color32 = Color32::from_rgb(0x1f, 0x8a, 0x5a);
 pub const WINDOW_WIDTH: f32 = 700.0;
 pub const RESPONSE_HEIGHT: f32 = 500.0;
 pub const RESPONSE_GAP: f32 = 4.0;
-pub const MIN_SIZE: f32 = 250.0;
 pub const COLLAPSED_SIZE: f32 = 48.0;
 pub const DEFAULT_OPACITY: f32 = 0.95;
 pub const FONT_INPUT: f32 = 14.0;
