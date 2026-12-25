@@ -28,7 +28,7 @@ fn main() -> eframe::Result<()> {
     if has(&["--help", "-h", "--version", "-V", "--ask"]) {
         let colour = platform::attach_console();
         if has(&["--version", "-V"]) {
-            println!("open-parakeet {}", env!("CARGO_PKG_VERSION"));
+            println!("{}", version_line());
             return Ok(());
         }
         if has(&["--help", "-h"]) {
@@ -102,12 +102,23 @@ Usage:
   open-parakeet --ask \"question\"         answer in the terminal (Claude Code)
       [--engine codex] [--model <id>] [--image <file.png>]
   open-parakeet --screenshot <file.png>  draw ~120 frames, save the window, exit
-  open-parakeet --version                print the version
+  open-parakeet --version                print the version and architecture
   open-parakeet --help                   show this help
 ",
         env!("CARGO_PKG_VERSION"),
         env!("CARGO_PKG_REPOSITORY"),
     );
+}
+
+/// The version and the build, e.g. `open-parakeet 0.1.0 (windows x64)`.
+fn version_line() -> String {
+    // The names used for the downloads.
+    let arch = match std::env::consts::ARCH {
+        "x86_64" => "x64",
+        "aarch64" => "arm64",
+        other => other,
+    };
+    format!("open-parakeet {} ({} {arch})", env!("CARGO_PKG_VERSION"), std::env::consts::OS)
 }
 
 fn ask_in_terminal(args: &[String], question: &str) {

@@ -27,7 +27,7 @@ body:
     attributes:
       label: Open Parakeet version
       description: Run `open-parakeet --version`.
-      placeholder: open-parakeet 0.1.0
+      placeholder: open-parakeet 0.1.0 (windows x64)
     validations:
       required: true
   - type: dropdown
